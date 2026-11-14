@@ -1,6 +1,6 @@
 {
   "name": "base64url-nopad-utils",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Base64url encoder and decoder for JWT payloads and URL-safe tokens.",
   "type": "module",
   "main": "src/index.js",
