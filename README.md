@@ -39,3 +39,10 @@ The trade-off is strictness. `decode` rejects padded input, standard-alphabet ch
 ## The awkward edge
 
 A base64 string of length `n % 4 === 1` cannot represent any byte sequence, because one character carries 6 bits and a byte needs 8. `decode` throws for those lengths. The subtler case is non-canonical trailing bits: `'Zh'` and `'Zm9'`-style inputs decode to the right bytes if you ignore the unused low bits, but they re-encode to a different string. `decode` rejects them so that every accepted input has exactly one valid encoding.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
